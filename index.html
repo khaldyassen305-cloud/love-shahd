@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هديتي لشهودتي 🤍</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to bottom,#ffe6f0,#ffffff);
+    text-align:center;
+    direction:rtl;
+    overflow-x:hidden;
+}
+
+.box{
+    background:white;
+    width:90%;
+    max-width:650px;
+    margin:35px auto;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 0 25px rgba(255,0,100,0.3);
+}
+
+input{
+    padding:12px;
+    width:80%;
+    border-radius:15px;
+    border:1px solid #ccc;
+    font-size:16px;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 35px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d88;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e6005c;
+}
+
+.error{
+    color:red;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+.photos{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+
+.photos img{
+    width:180px;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(255,0,100,0.3);
+}
+
+h1{
+    color:#e91e63;
+}
+
+.counter-title{
+    color:#d63384;
+    font-weight:bold;
+    margin-top:20px;
+    font-size:18px;
+}
+
+.counter{
+    margin:10px 0 20px;
+    color:#ff2f92;
+    font-size:20px;
+    font-weight:bold;
+}
+
+p{
+    color:#333;
+    line-height:1.9;
+    font-size:16px;
+}
+
+#content{
+    display:none;
+}
+
+/* القلوب */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp 6s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(1);opacity:1;}
+    100%{transform:translateY(-800px) scale(1.5);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الباسورد -->
+<div class="box" id="login">
+    <h1>🔒 اليوم المميز 🤍</h1>
+    <input type="password" id="pass" placeholder="اكتبي التاريخ">
+    <br>
+    <button onclick="check()">دخول</button>
+    <div class="error" id="error"></div>
+</div>
+
+<!-- المحتوى -->
+<div class="box" id="content">
+    <h1>شهدتي 🤍</h1>
+
+    <div class="photos">
+        <img src="shahd.jpg" alt="شهد">
+        <img src="me.jpg" alt="أنا">
+    </div>
+
+    <div class="counter-title">بقـالنا مع بعض:</div>
+    <div class="counter" id="counter">...</div>
+
+    <p>
+شهدتي…<br><br>
+
+مش عارف أبدأ منين، بس كل مرة أحاول أكتبلك بحس إن الكلام قليل عليكي 🤍<br><br>
+
+إنتي مش بس حبيبتي، إنتي روحي، وأماني، وأجمل صدفة حصلت في حياتي كلها.<br><br>
+
+من أول يوم دخلتي حياتي وأنا حاسس إن الدنيا بقت أهدى، أدفى، وأجمل.<br><br>
+
+ضحكتك بترجع فيّا الروح، وصوتك بيطمني حتى وأنا تعبان.<br><br>
+
+وجودك جنبي نعمة بحمد ربنا عليها كل يوم 🥺💗<br><br>
+
+بحبك حب مش بيتوصف…<br>
+حب يخوفني عليكي من الزعل،<br>
+حب يفرحني بفرحك ويضايقني زعلك،<br>
+حب خلاني أتمنى العمر يعدّي وإنتي في حضني وبس 🤍<br><br>
+
+إنتي أحلى هدية ربنا بعتهالي،<br>
+وأغلى حاجة في حياتي.<br><br>
+
+ومهما أكتب ومهما أقول، مش هقدر أعبّر عن اللي في قلبي ناحيتك.<br><br>
+
+وعد مني ليكي:<br>
+أفضل جنبك، أساندك، أفرّحك، وأحبك أكتر كل يوم،<br>
+وأفضل أختارك من بين كل الناس 💞<br><br>
+
+عيد حبنا ده مش يوم وخلاص،<br>
+ده حكاية حب أنا فخور بيها.<br><br>
+
+وإن شاء الله كل عيد حب وإنتي معايا، وأنا ليكي، والدنيا كلها علينا تهون 🤍✨
+    </p>
+</div>
+
+<script>
+function check(){
+    const p = document.getElementById("pass").value;
+    if(p==="15/7" || p==="7/15" || p==="213"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("content").style.display="block";
+        startCounter();
+        setInterval(createHeart,400);
+    }else{
+        document.getElementById("error").innerText=
+        "الباسورد غلط… فكّري في اليوم اللي غير حياتنا 🤍";
+    }
+}
+
+/* العداد */
+const startDate = new Date("2025-07-15T19:00:00");
+function startCounter(){
+    setInterval(()=>{
+        const now=new Date();
+        let diff=Math.floor((now-startDate)/1000);
+
+        let days=Math.floor(diff/(3600*24));
+        diff%=3600*24;
+        let hours=Math.floor(diff/3600);
+        diff%=3600;
+        let minutes=Math.floor(diff/60);
+        let seconds=diff%60;
+
+        document.getElementById("counter").innerHTML=
+        days+" يوم "+hours+" ساعة "+minutes+" دقيقة "+seconds+" ثانية 💖";
+    },1000);
+}
+
+/* القلوب */
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(4+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+</script>
+
+</body>
+</html>
